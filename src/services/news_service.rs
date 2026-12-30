@@ -87,6 +87,7 @@ impl NewsCache {
             Err(err) => {
                 if let Some(items) = stale {
                     tracing::warn!("Failed to refresh news feed; using stale cache: {err}");
+                    self.inner.write().await.loaded_at = Some(Instant::now());
                     Ok(items)
                 } else {
                     Err(err)
