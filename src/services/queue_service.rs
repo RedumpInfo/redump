@@ -4512,8 +4512,8 @@ mod tests {
         let options = PgConnectOptions::new()
             .host("127.0.0.1")
             .port(1)
-            .username("vgindex")
-            .database("vgindex");
+            .username("redump")
+            .database("redump");
 
         PgPoolOptions::new()
             .max_connections(1)

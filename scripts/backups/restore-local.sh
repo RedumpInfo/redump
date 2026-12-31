@@ -11,7 +11,7 @@ on_error() {
 trap on_error ERR
 
 if [[ $# -ne 1 ]]; then
-    echo "Usage: $0 <vgindex-backup-YYYYMMDDTHHMMSSZ.tar.gz>" >&2
+    echo "Usage: $0 <redump-backup-YYYYMMDDTHHMMSSZ.tar.gz>" >&2
     exit 2
 fi
 

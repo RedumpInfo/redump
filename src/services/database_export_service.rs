@@ -1298,7 +1298,7 @@ mod tests {
         assert!(
             parse_export_filename(".redump-discs-20260703T070000Z.sqlite.zst.partial").is_none()
         );
-        assert!(parse_export_filename("vgindex-discs-20260703T070000Z.sqlite.zst").is_none());
+        assert!(parse_export_filename("discs-20260703T070000Z.sqlite.zst").is_none());
         assert!(parse_export_filename("redump-discs-20260703.sqlite.zst").is_none());
     }
 

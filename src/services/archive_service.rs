@@ -1273,7 +1273,7 @@ mod tests {
     #[test]
     fn store_archive_replaces_old_zip_only_after_new_zip_is_published() {
         let root = std::env::temp_dir().join(format!(
-            "vgindex-archive-store-test-{}",
+            "redump-archive-store-test-{}",
             uuid::Uuid::new_v4()
         ));
         std::fs::create_dir_all(&root).unwrap();
@@ -1295,7 +1295,7 @@ mod tests {
     #[test]
     fn store_archive_keeps_old_zip_when_publish_fails() {
         let root = std::env::temp_dir().join(format!(
-            "vgindex-archive-store-test-{}",
+            "redump-archive-store-test-{}",
             uuid::Uuid::new_v4()
         ));
         std::fs::create_dir_all(&root).unwrap();
@@ -1317,7 +1317,7 @@ mod tests {
     #[test]
     fn clear_archives_cache_removes_only_archives_directory() {
         let root = std::env::temp_dir().join(format!(
-            "vgindex-archive-cache-test-{}",
+            "redump-archive-cache-test-{}",
             uuid::Uuid::new_v4()
         ));
         let archives = root.join("archives").join("SYS-dat-v2");
@@ -1337,7 +1337,7 @@ mod tests {
     #[test]
     fn clear_archives_cache_is_ok_when_cache_is_absent() {
         let root = std::env::temp_dir().join(format!(
-            "vgindex-archive-cache-test-{}",
+            "redump-archive-cache-test-{}",
             uuid::Uuid::new_v4()
         ));
         std::fs::create_dir_all(&root).unwrap();

@@ -8,7 +8,7 @@ set -eu
 : "${POSTGRES_DB:?POSTGRES_DB must be set}"
 
 archive="/input/backup.tar.gz"
-work_dir="/tmp/vgindex-restore"
+work_dir="/tmp/redump-restore"
 
 if [ ! -f "$archive" ]; then
     echo "ERROR: restore archive is not mounted at ${archive}" >&2

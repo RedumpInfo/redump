@@ -13,7 +13,7 @@ umask 077
 export PGPASSWORD="$POSTGRES_PASSWORD"
 
 timestamp="$(date -u +%Y%m%dT%H%M%SZ)"
-archive_name="vgindex-backup-${timestamp}.tar.gz"
+archive_name="redump-backup-${timestamp}.tar.gz"
 archive_path="/backups/${archive_name}"
 partial_path="/backups/.${archive_name}.partial"
 work_dir="/backups/.work-${timestamp}-$$"
@@ -56,7 +56,7 @@ nice -n 10 tar -chf - \
 mv "$partial_path" "$archive_path"
 
 count=0
-for backup in $(ls -1 /backups/vgindex-backup-*.tar.gz 2>/dev/null | sort -r); do
+for backup in $(ls -1 /backups/redump-backup-*.tar.gz 2>/dev/null | sort -r); do
     count=$((count + 1))
     if [ "$count" -gt 7 ]; then
         rm -f "$backup"

@@ -218,7 +218,7 @@ function initSubmitAsSelector() {
     attachSubmitAsSelector(document.getElementById('submit-as-input'));
 }
 
-var FLAG_LIST_STORAGE_KEY = 'vgindex.addDisc.showAllFlags';
+var FLAG_LIST_STORAGE_KEY = 'redump.addDisc.showAllFlags';
 
 function flagListPreference() {
     try {
@@ -1429,7 +1429,7 @@ function initTransliterate() {
     });
 }
 
-var DUMP_LOG_SESSION_KEY = 'vgindex.dumpLogSession';
+var DUMP_LOG_SESSION_KEY = 'redump.dumpLogSession';
 var pendingDumpLogFillMessage = '';
 
 function getDumpLogFormIdentity(form) {

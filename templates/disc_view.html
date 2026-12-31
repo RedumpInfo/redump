@@ -149,10 +149,15 @@
             {% endif %}
 
             {% if !contents.is_empty() %}
+            {% if contents.lines().count() > 5 %}
             <details>
                 <summary><h3>Contents</h3></summary>
                 <p class="pre-wrap disc-contents">{{ contents|safe }}</p>
             </details>
+            {% else %}
+            <h3>Contents</h3>
+            <p class="pre-wrap disc-contents">{{ contents|safe }}</p>
+            {% endif %}
             {% endif %}
 
         </section>

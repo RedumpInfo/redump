@@ -267,7 +267,7 @@ mod tests {
     #[test]
     fn login_session_cookie_includes_secure_for_https_public_url() {
         let cookie =
-            login_session_cookie("sid", &config("https://vgindex.test", "http://root.test"));
+            login_session_cookie("sid", &config("https://redump.test", "http://root.test"));
 
         assert!(cookie.contains("session_id=sid"));
         assert!(cookie.contains("HttpOnly"));
@@ -279,7 +279,7 @@ mod tests {
     #[test]
     fn login_session_cookie_omits_secure_for_http_public_url() {
         let cookie =
-            login_session_cookie("sid", &config("http://vgindex.test", "http://root.test"));
+            login_session_cookie("sid", &config("http://redump.test", "http://root.test"));
 
         assert!(!cookie.contains("Secure"));
         assert!(!cookie.contains("Max-Age"));
@@ -287,7 +287,7 @@ mod tests {
 
     #[test]
     fn expired_session_cookie_preserves_security_attributes() {
-        let cookie = expired_session_cookie(&config("http://vgindex.test", "https://root.test"));
+        let cookie = expired_session_cookie(&config("http://redump.test", "https://root.test"));
 
         assert!(cookie.contains("session_id="));
         assert!(cookie.contains("Max-Age=0"));
@@ -298,7 +298,7 @@ mod tests {
 
     #[test]
     fn checked_sso_cookie_is_short_lived_and_non_identifying() {
-        let cookie = checked_sso_cookie(&config("https://vgindex.test", "#"));
+        let cookie = checked_sso_cookie(&config("https://redump.test", "#"));
 
         assert!(cookie.contains("forum_sso_checked=1"));
         assert!(cookie.contains("Max-Age=900"));
@@ -308,7 +308,7 @@ mod tests {
 
     #[test]
     fn sso_suppression_cookie_lasts_for_the_browser_session() {
-        let cookie = suppress_automatic_sso_cookie(&config("https://vgindex.test", "#"));
+        let cookie = suppress_automatic_sso_cookie(&config("https://redump.test", "#"));
 
         assert!(cookie.contains("forum_sso_checked=1"));
         assert!(!cookie.contains("Max-Age"));

@@ -54,7 +54,7 @@ pub fn routes() -> Router<AppState> {
 }
 
 const BACKUP_DIR: &str = "./data/backups";
-const BACKUP_PREFIX: &str = "vgindex-backup-";
+const BACKUP_PREFIX: &str = "redump-backup-";
 const BACKUP_SUFFIX: &str = ".tar.gz";
 const DELETED_USERNAME: &str = "Deleted";
 const TAG_NAME_MAX_LENGTH: usize = 64;
@@ -4317,7 +4317,7 @@ mod tests {
             UserRole::Admin,
             Some("backup"),
             vec![BackupFile {
-                filename: "vgindex-backup-20260703T060000Z.tar.gz".to_string(),
+                filename: "redump-backup-20260703T060000Z.tar.gz".to_string(),
                 created_at: "2026-07-03 06:00:00 UTC".to_string(),
                 size: "1 MiB".to_string(),
             }],
@@ -4331,31 +4331,31 @@ mod tests {
     #[test]
     fn backup_timestamp_accepts_only_completed_backup_names() {
         assert_eq!(
-            backup_timestamp("vgindex-backup-20260703T060000Z.tar.gz").as_deref(),
+            backup_timestamp("redump-backup-20260703T060000Z.tar.gz").as_deref(),
             Some("2026-07-03 06:00:00 UTC")
         );
-        assert!(backup_timestamp(".vgindex-backup-20260703T060000Z.tar.gz.partial").is_none());
-        assert!(backup_timestamp("vgindex-backup-20260703.tar.gz").is_none());
-        assert!(backup_timestamp("../vgindex-backup-20260703T060000Z.tar.gz").is_none());
+        assert!(backup_timestamp(".redump-backup-20260703T060000Z.tar.gz.partial").is_none());
+        assert!(backup_timestamp("redump-backup-20260703.tar.gz").is_none());
+        assert!(backup_timestamp("../redump-backup-20260703T060000Z.tar.gz").is_none());
     }
 
     #[test]
     fn backup_listing_sorts_newest_first_and_ignores_partial_files() {
         let directory =
-            std::env::temp_dir().join(format!("vgindex-backups-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("redump-backups-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir_all(&directory).unwrap();
         std::fs::write(
-            directory.join("vgindex-backup-20260702T060000Z.tar.gz"),
+            directory.join("redump-backup-20260702T060000Z.tar.gz"),
             b"old",
         )
         .unwrap();
         std::fs::write(
-            directory.join("vgindex-backup-20260703T060000Z.tar.gz"),
+            directory.join("redump-backup-20260703T060000Z.tar.gz"),
             b"new",
         )
         .unwrap();
         std::fs::write(
-            directory.join(".vgindex-backup-20260704T060000Z.tar.gz.partial"),
+            directory.join(".redump-backup-20260705T060000Z.tar.gz.partial"),
             b"partial",
         )
         .unwrap();
@@ -4364,11 +4364,11 @@ mod tests {
         assert_eq!(backups.len(), 2);
         assert_eq!(
             backups[0].filename,
-            "vgindex-backup-20260703T060000Z.tar.gz"
+            "redump-backup-20260703T060000Z.tar.gz"
         );
         assert_eq!(
             backups[1].filename,
-            "vgindex-backup-20260702T060000Z.tar.gz"
+            "redump-backup-20260702T060000Z.tar.gz"
         );
 
         std::fs::remove_dir_all(directory).unwrap();
@@ -5281,7 +5281,7 @@ mod tests {
             .with_state(test_state())
             .oneshot(
                 Request::builder()
-                    .uri("/maintenance/backups/vgindex-backup-20260703T060000Z.tar.gz")
+                    .uri("/maintenance/backups/redump-backup-20260703T060000Z.tar.gz")
                     .body(Body::empty())
                     .unwrap(),
             )

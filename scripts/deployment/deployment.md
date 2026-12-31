@@ -155,7 +155,7 @@ Download the archive through the administrator UI or copy it to the host
 filesystem outside the Compose-managed volumes, then restore it locally:
 
 ```bash
-./scripts/backups/restore-local.sh /path/to/vgindex-backup-YYYYMMDDTHHMMSSZ.tar.gz
+./scripts/backups/restore-local.sh /path/to/redump-backup-YYYYMMDDTHHMMSSZ.tar.gz
 ```
 
 The restore command validates the archive, deletes all local Compose-managed
