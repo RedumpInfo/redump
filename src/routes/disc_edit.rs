@@ -7506,7 +7506,7 @@ mod operation_delta_tests {
         <input type="text" name="extra_upload_url" value="{{ extra_upload_url }}" maxlength="512">"#
         ));
         assert!(template.contains(
-            r#"<textarea name="dump_log" rows="9" class="auto-expand full-width-textarea fixed-80""#
+            r#"<textarea name="dump_log" rows="15" class="auto-expand full-width-textarea fixed-80""#
         ));
         assert!(css.contains(
             ".disc-edit textarea[name=\"dump_log\"] {\n    font-family: var(--pico-font-family-monospace);\n}"

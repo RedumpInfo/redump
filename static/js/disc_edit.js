@@ -1914,7 +1914,6 @@ function initDumpLogDragDrop() {
         textarea.value = text;
         textarea.dumpLogZipArchive = zipArchive;
         textarea.dumpLogSeedOverrides = null;
-        setDumpLogTextareaState(textarea, true);
         fillButton.click();
     }
 
@@ -2038,6 +2037,7 @@ function initDumpLogFill() {
             textarea.focus({ preventScroll: true });
             return;
         }
+        setDumpLogTextareaState(textarea, true);
         var zipArchive = textarea.dumpLogZipArchive || null;
         var requestBody = JSON.stringify({ log: textarea.value });
         setDumpLogBusy(true);

@@ -1684,38 +1684,6 @@ nav[aria-label="Pagination"] ul {
     transform: rotate(90deg);
 }
 
-/* Dump Log (submission review) — collapsible, sized to content */
-.dump-log-details > summary {
-    list-style: none;
-    width: min(68rem, 100%);
-    margin-left: auto;
-    margin-right: auto;
-    cursor: pointer;
-}
-.dump-log-details > summary::-webkit-details-marker {
-    display: none;
-}
-.dump-log-details > summary::marker {
-    content: '';
-}
-.dump-log-details > summary::after {
-    display: none !important;
-}
-.dump-log-details > summary h3 {
-    display: inline-block;
-    margin: 0;
-}
-.dump-log-details > summary h3::after {
-    content: ' ▶';
-    font-size: 0.8em;
-    margin-left: 0.3rem;
-    display: inline-block;
-    transition: transform 0.15s;
-}
-.dump-log-details[open] > summary h3::after {
-    transform: rotate(90deg);
-}
-
 /* Title box — bordered container around main title and foreign title */
 .disc-title-box {
     border: 1px solid #c8cdd6;
@@ -4701,6 +4669,15 @@ tr.field-changed > td { background-color: rgba(255, 235, 59, 0.18); }
     background: var(--pico-code-background-color);
     padding: 0.75rem;
     border-radius: 4px;
+}
+.queue-dump-log {
+    box-sizing: border-box;
+    width: min(68rem, 100%);
+    max-height: 24rem;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: auto;
+    resize: vertical;
 }
 body:has(.submission-info) main.container > section {
     margin: 0.6rem 0;
