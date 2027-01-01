@@ -570,7 +570,7 @@ fn validate_add_submission_logs(form: &DiscEditForm, logs_optional: bool) -> Vec
     );
 
     let mut errors = Vec::new();
-    if !logs_optional && dump_log.is_none() {
+    if dump_log.is_none() {
         errors.push("Dump Log: cannot be empty".to_string());
     }
     if !logs_optional && !is_logless_system && logs_url.is_none() {
@@ -3510,14 +3510,8 @@ async fn add_submit(
     errors.extend(validate_submit_as_for_add(&form, can_submit_as));
     errors.extend(validate_add_submission_logs(
         &form,
-        user.role.can_moderate() || save_as_draft,
+        user.role.can_edit_directly() || save_as_draft,
     ));
-    if user.role.can_moderate()
-        && !save_as_draft
-        && dump_log_text.is_none()
-    {
-        errors.push("Dump Log: cannot be empty".to_string());
-    }
     if !save_as_draft {
         errors.extend(validate_draft_resubmission_comment(
             &form,
@@ -7325,7 +7319,7 @@ mod operation_delta_tests {
     }
 
     #[test]
-    fn add_submission_logs_are_required_unless_moderator_or_admin() {
+    fn add_submission_logs_require_dump_but_allow_optional_url() {
         let mut form = new_disc_form();
 
         assert_eq!(
@@ -7335,7 +7329,10 @@ mod operation_delta_tests {
                 "Logs Archive URL: cannot be empty".to_string()
             ]
         );
-        assert!(validate_add_submission_logs(&form, true).is_empty());
+        assert_eq!(
+            validate_add_submission_logs(&form, true),
+            vec!["Dump Log: cannot be empty".to_string()]
+        );
 
         form.dump_log = Some("  ".to_string());
         form.extra_upload_url = Some("\n\t".to_string());
@@ -7376,6 +7373,14 @@ mod operation_delta_tests {
         form.extra_upload_url = Some("http://example.test/logs".to_string());
         assert!(validate_add_submission_logs(&form, false).is_empty());
 
+        form.extra_upload_url = None;
+        assert!(validate_add_submission_logs(
+            &form,
+            UserRole::UserPlus.can_edit_directly()
+        )
+        .is_empty());
+
+        assert!(UserRole::UserPlus.can_edit_directly());
         assert!(!UserRole::UserPlus.can_moderate());
         assert!(UserRole::Moderator.can_moderate());
         assert!(UserRole::Admin.can_moderate());
