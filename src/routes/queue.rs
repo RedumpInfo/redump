@@ -2184,20 +2184,22 @@ fn compute_field_highlights(
     }
 
     let mut tag_highlights = std::collections::HashMap::new();
+    let db_tags = str_set(&db_snapshot["tags"]);
+    let selected_tags = str_set(&changes["tags"]);
+    for tag in selected_tags {
+        if !db_tags.contains(&tag) {
+            tag_highlights.insert(tag, "added".to_string());
+        }
+    }
     let tag_change = submitted_changes.get("tags");
-    let added_tags = tag_change
-        .and_then(|change| change.get("add"))
-        .map(|values| str_set(values))
-        .unwrap_or_default();
     let removed_tags = tag_change
         .and_then(|change| change.get("remove"))
         .map(|values| str_set(values))
         .unwrap_or_default();
-    for tag in added_tags {
-        tag_highlights.insert(tag, "added".to_string());
-    }
     for tag in removed_tags {
-        tag_highlights.insert(tag, "removed".to_string());
+        if db_tags.contains(&tag) {
+            tag_highlights.insert(tag, "removed".to_string());
+        }
     }
     if !tag_highlights.is_empty() {
         changed_fields.push("tags:changed".to_string());
@@ -4488,6 +4490,48 @@ mod tests {
         assert!(highlights
             .changed_fields
             .contains(&"universal_hash:removed".to_string()));
+    }
+
+    #[test]
+    fn tag_highlights_compare_selected_tags_with_existing_tags_and_explicit_removals() {
+        let db = serde_json::json!({
+            "tags": ["Existing", "Removed", "Unsubmitted"]
+        });
+        let submitted = serde_json::json!({
+            "tags": ["Existing", "New"]
+        });
+        let submitted_changes = serde_json::json!({
+            "tags": {
+                "add": ["Existing", "New"],
+                "remove": ["Removed", "Missing"]
+            }
+        });
+
+        let highlights = compute_field_highlights(&submitted, &db, &submitted_changes);
+
+        assert_eq!(
+            highlights.tag_highlights.get("Existing"),
+            None,
+            "an existing selected tag is not new"
+        );
+        assert_eq!(
+            highlights.tag_highlights.get("New").map(String::as_str),
+            Some("added")
+        );
+        assert_eq!(
+            highlights.tag_highlights.get("Removed").map(String::as_str),
+            Some("removed")
+        );
+        assert_eq!(
+            highlights.tag_highlights.get("Missing"),
+            None,
+            "a removal for a tag absent from the entry is ignored"
+        );
+        assert_eq!(
+            highlights.tag_highlights.get("Unsubmitted"),
+            None,
+            "an omitted tag is not removed without an explicit JSON removal"
+        );
     }
 
     #[test]

@@ -289,13 +289,13 @@
                 {% if ring_vis.mould_sids %}<td class="ring-fixed-cell">{{ row.mould_sids }}</td>{% endif %}
                 {% if ring_vis.additional_moulds %}<td class="ring-fixed-cell">{{ row.additional_moulds }}</td>{% endif %}
                 {% if ring_vis.offset %}
-                {% if row.entry_rowspan > 0 %}<td class="ring-fixed-cell ring-entry-cell"{% if row.entry_rowspan > 1 %} rowspan="{{ row.entry_rowspan }}"{% endif %}>{{ row.offset }}</td>{% endif %}
+                {% if row.entry_rowspan > 0 %}<td class="ring-entry-cell"{% if row.entry_rowspan > 1 %} rowspan="{{ row.entry_rowspan }}"{% endif %}>{{ row.offset }}</td>{% endif %}
                 {% endif %}
                 {% if ring_vis.cue_variant %}
                 {% if row.entry_rowspan > 0 %}<td class="ring-entry-cell"{% if row.entry_rowspan > 1 %} rowspan="{{ row.entry_rowspan }}"{% endif %}>{% if row.has_cue_variant %}<a href="/disc/{{ disc_id }}/cue?ring={{ row.entry_id }}">Download</a>{% endif %}</td>{% endif %}
                 {% endif %}
                 {% if ring_vis.offset_extra %}
-                {% if row.entry_rowspan > 0 %}<td class="ring-fixed-cell ring-entry-cell"{% if row.entry_rowspan > 1 %} rowspan="{{ row.entry_rowspan }}"{% endif %}>{{ row.offset_extra }}</td>{% endif %}
+                {% if row.entry_rowspan > 0 %}<td class="ring-entry-cell"{% if row.entry_rowspan > 1 %} rowspan="{{ row.entry_rowspan }}"{% endif %}>{{ row.offset_extra }}</td>{% endif %}
                 {% endif %}
                 {% if ring_vis.sample_data_start %}
                 {% if row.entry_rowspan > 0 %}<td class="ring-entry-cell"{% if row.entry_rowspan > 1 %} rowspan="{{ row.entry_rowspan }}"{% endif %}>{{ row.sample_data_start }}</td>{% endif %}

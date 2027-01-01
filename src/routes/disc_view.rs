@@ -3086,7 +3086,6 @@ mod tests {
         let template = include_str!("../../templates/disc_view.html");
 
         assert!(template.contains(r#"<td class="entry-num ring-entry-cell""#));
-        assert!(template.contains(r#"<td class="ring-fixed-cell ring-entry-cell""#));
         assert!(template.contains(r#"<td class="ring-entry-cell""#));
         assert!(template
             .contains(r#"<td class="ring-layer-col"><strong>{{ row.layer }}</strong></td>"#));
@@ -3157,9 +3156,9 @@ mod tests {
         let html = template.render().unwrap();
 
         assert!(
-            html.contains(r#"<td class="ring-fixed-cell ring-entry-cell" rowspan="2">+123</td>"#)
+            html.contains(r#"<td class="ring-entry-cell" rowspan="2">+123</td>"#)
         );
-        assert!(html.contains(r#"<td class="ring-fixed-cell ring-entry-cell" rowspan="2">+4</td>"#));
+        assert!(html.contains(r#"<td class="ring-entry-cell" rowspan="2">+4</td>"#));
         assert!(html.contains(r#"<td class="ring-entry-cell" rowspan="2">+5678</td>"#));
         assert!(html.contains(r#"<td class="ring-entry-cell" rowspan="2">Entry comment</td>"#));
         assert_eq!(html.matches("+123").count(), 1);
